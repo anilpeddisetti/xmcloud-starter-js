@@ -4,6 +4,7 @@ import Scripts from "src/Scripts";
 import SitecoreStyles from "components/content-sdk/SitecoreStyles";
 import { AppPlaceholder } from "@sitecore-content-sdk/nextjs";
 import componentMap from ".sitecore/component-map";
+import { Default as SubscriptionPopup } from "@/components/ui/subscription-popup";
 
 interface LayoutProps {
   page: Page;
@@ -12,6 +13,17 @@ interface LayoutProps {
 export interface RouteFields {
   [key: string]: unknown;
   Title?: Field;
+  MetaTitle?: Field;
+  MetaDescription?: Field;
+  MetaKeywords?: Field;
+  CanonicalUrl?: Field;
+  OpenGraphTitle?: Field;
+  OpenGraphDescription?: Field;
+  OpenGraphImage?: Field;
+  TwitterTitle?: Field;
+  TwitterDescription?: Field;
+  TwitterImage?: Field;
+  Robots?: Field;
 }
 
 const Layout = ({ page }: LayoutProps): JSX.Element => {
@@ -49,15 +61,17 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
               </div>
             </header>
             <main>
-              <div id="content">
-                {route && (
-                  <AppPlaceholder
-                    page={page}
-                    componentMap={componentMap}
-                    name="headless-main"
-                    rendering={route}
-                  />
-                )}
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+                <div id="content">
+                  {route && (
+                    <AppPlaceholder
+                      page={page}
+                      componentMap={componentMap}
+                      name="headless-main"
+                      rendering={route}
+                    />
+                  )}
+                </div>
               </div>
             </main>
             <footer>
@@ -72,9 +86,11 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                 )}
               </div>
             </footer>
+            <SubscriptionPopup />
           </>
         )}
       </div>
+      <SubscriptionPopup />
     </>
   );
 };
